@@ -1,0 +1,27 @@
+type Query {
+    profile: UserProfile!
+    secretMessage: String!
+    cacheStats: CacheStats!
+}
+
+type Mutation {
+    login(username: String!, password: String!): AuthResponse!
+}
+
+type AuthResponse {
+    token: String!
+    username: String!
+}
+
+type UserProfile {
+    username: String!
+    message: String!
+    dbCallNumber: Int!
+    fetchedAt: String!
+}
+
+type CacheStats {
+    totalRequests: Int!
+    dbCalls: Int!
+    cacheHits: Int!
+}
